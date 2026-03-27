@@ -1,0 +1,1309 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Curly Creme × UNAYT — Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ── THEME VARIABLES ── */
+[data-theme="dark"]{
+  --bg:#0A1F1C;--bg2:#112520;--bg3:#1A3530;--border:#1F4038;
+  --text:#E8F5F2;--text2:#B0CEC8;--muted:#5C9E94;--card:#112520;
+  --shadow:rgba(0,0,0,0.4);--input-bg:#1A3530;
+}
+[data-theme="light"]{
+  --bg:#F0FAF8;--bg2:#FFFFFF;--bg3:#E0F5F0;--border:#C8E8E0;
+  --text:#0A1F1C;--text2:#2A5F54;--muted:#5C9E94;--card:#FFFFFF;
+  --shadow:rgba(0,100,80,0.08);--input-bg:#F0FAF8;
+}
+:root{
+  --teal:#00C9A7;--teal-dk:#009E85;--teal-lt:#E0FBF6;
+  --gold:#FFD54F;--orange:#FF7043;--pink:#F06292;
+  --red:#EF5350;--green:#66BB6A;--purple:#7C4DFF;
+  --morning:#FFB300;--evening:#7C4DFF;
+  --r:14px;--r-sm:9px;
+  --sidebar-w:240px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html,body{height:100%;font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);}
+
+/* ── SPLASH ── */
+#splash{position:fixed;inset:0;z-index:999;background:#0A1F1C;display:flex;flex-direction:column;align-items:center;justify-content:center;animation:splashOut .5s ease 2.8s forwards;}
+@keyframes splashOut{to{opacity:0;pointer-events:none;visibility:hidden;display:none;}}
+.sp-top{font-family:'Syne',sans-serif;font-size:11px;font-weight:800;color:#5C9E94;letter-spacing:5px;animation:fu .6s ease .2s both;}
+.sp-x{font-size:14px;color:#1F4038;margin:7px 0;animation:fu .5s ease .4s both;}
+.sp-brands{display:flex;align-items:center;gap:12px;animation:fu .6s ease .6s both;}
+.sp-cc{font-family:'Syne',sans-serif;font-size:28px;font-weight:800;background:linear-gradient(135deg,#00C9A7,#00F5D4);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.sp-dv{width:2px;height:30px;background:#1F4038;}
+.sp-un{font-family:'Syne',sans-serif;font-size:28px;font-weight:800;color:#fff;}
+.sp-icon{font-size:72px;margin:20px 0 0;animation:bounce .7s cubic-bezier(.34,1.56,.64,1) 1s both;}
+.sp-tag{font-size:13px;color:#00C9A7;font-weight:600;margin-top:10px;animation:fu .5s ease 1.5s both;}
+.sp-sub{font-size:10px;color:#1F4038;margin-top:5px;letter-spacing:1px;animation:fu .5s ease 1.7s both;}
+@keyframes fu{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+@keyframes bounce{from{opacity:0;transform:scale(.3);}to{opacity:1;transform:scale(1);}}
+
+/* ── LOGIN ── */
+#login-screen{position:fixed;inset:0;z-index:90;background:var(--bg);display:none;align-items:center;justify-content:center;padding:20px;}
+#login-screen.show{display:flex;}
+.login-box{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:36px 28px;width:100%;max-width:380px;text-align:center;box-shadow:0 20px 60px var(--shadow);}
+.login-logo{font-size:52px;margin-bottom:16px;}
+.login-title{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;margin-bottom:4px;}
+.login-sub{font-size:13px;color:var(--muted);margin-bottom:28px;}
+.login-fg{margin-bottom:14px;text-align:left;}
+.login-fg label{display:block;font-size:10px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.8px;margin-bottom:5px;}
+.login-inp{width:100%;padding:12px 14px;background:var(--input-bg);border:1px solid var(--border);border-radius:var(--r-sm);color:var(--text);font-family:'DM Sans',sans-serif;font-size:14px;font-weight:600;outline:none;transition:border .2s;}
+.login-inp:focus{border-color:var(--teal);}
+.login-err{color:var(--red);font-size:12px;font-weight:700;margin-bottom:10px;min-height:18px;}
+.login-powered{font-size:10px;color:var(--muted);margin-top:20px;letter-spacing:.5px;}
+.login-powered span{color:var(--teal);}
+
+/* ── LAYOUT ── */
+#app{display:none;height:100vh;overflow:hidden;}
+#app.show{display:flex;}
+
+/* sidebar */
+.sidebar{width:var(--sidebar-w);background:var(--bg2);border-right:1px solid var(--border);display:flex;flex-direction:column;flex-shrink:0;height:100vh;overflow-y:auto;scrollbar-width:none;transition:transform .3s;}
+.sidebar::-webkit-scrollbar{display:none;}
+.sb-header{padding:20px 16px 12px;border-bottom:1px solid var(--border);}
+.sb-logo{font-family:'Syne',sans-serif;font-size:15px;font-weight:800;color:var(--teal);display:flex;align-items:center;gap:8px;}
+.sb-brand{font-size:11px;color:var(--muted);margin-top:3px;}
+.sb-nav{flex:1;padding:10px 0;}
+.sb-section{font-size:9px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:1.2px;padding:12px 16px 5px;}
+.nav-item{display:flex;align-items:center;gap:10px;padding:10px 16px;cursor:pointer;transition:all .18s;border-radius:0;font-size:13px;font-weight:600;color:var(--text2);margin:1px 0;border-left:3px solid transparent;}
+.nav-item:hover{background:var(--bg3);color:var(--text);}
+.nav-item.active{background:rgba(0,201,167,.1);color:var(--teal);border-left-color:var(--teal);font-weight:700;}
+.nav-item .ni{font-size:16px;width:20px;text-align:center;}
+.sb-footer{padding:14px 16px;border-top:1px solid var(--border);}
+.sb-logout{display:flex;align-items:center;gap:8px;cursor:pointer;font-size:12px;font-weight:700;color:var(--muted);padding:8px 10px;border-radius:8px;transition:all .2s;}
+.sb-logout:hover{background:var(--bg3);color:var(--red);}
+
+/* main content */
+.main-area{flex:1;display:flex;flex-direction:column;overflow:hidden;}
+.top-bar{background:var(--bg2);border-bottom:1px solid var(--border);padding:12px 20px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;}
+.tb-left{display:flex;align-items:center;gap:12px;}
+.menu-btn{background:transparent;border:none;cursor:pointer;font-size:20px;color:var(--text);display:none;padding:2px 6px;}
+.tb-title{font-family:'Syne',sans-serif;font-size:16px;font-weight:800;}
+.tb-right{display:flex;align-items:center;gap:10px;}
+.theme-toggle{background:var(--bg3);border:1px solid var(--border);border-radius:20px;padding:5px 12px;font-size:12px;font-weight:700;color:var(--muted);cursor:pointer;display:flex;align-items:center;gap:6px;}
+.tb-clock{font-family:'Syne',sans-serif;font-size:12px;font-weight:700;color:var(--teal);background:var(--bg3);border:1px solid var(--border);border-radius:18px;padding:4px 12px;}
+
+.content{flex:1;overflow-y:auto;padding:20px;scrollbar-width:thin;scrollbar-color:var(--border) transparent;}
+
+/* ── MOBILE SIDEBAR OVERLAY ── */
+.sidebar-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:100;}
+.sidebar-overlay.show{display:block;}
+
+/* ── PANELS ── */
+.panel{display:none;animation:fu .3s ease;}
+.panel.active{display:block;}
+
+/* ── COMMON COMPONENTS ── */
+.page-hd{margin-bottom:20px;}
+.page-hd h1{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;margin-bottom:4px;}
+.page-hd p{font-size:13px;color:var(--muted);}
+
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-bottom:20px;}
+.stat-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:18px;position:relative;overflow:hidden;box-shadow:0 2px 12px var(--shadow);}
+.stat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;}
+.stat-card.teal::before{background:var(--teal);}
+.stat-card.gold::before{background:var(--gold);}
+.stat-card.orange::before{background:var(--orange);}
+.stat-card.pink::before{background:var(--pink);}
+.stat-card.green::before{background:var(--green);}
+.stat-card.purple::before{background:var(--purple);}
+.sc-val{font-family:'Syne',sans-serif;font-size:32px;font-weight:800;line-height:1;margin-bottom:4px;}
+.sc-lbl{font-size:12px;color:var(--muted);font-weight:600;}
+.sc-icon{position:absolute;right:14px;top:14px;font-size:24px;opacity:.3;}
+.sc-trend{font-size:11px;font-weight:700;margin-top:6px;}
+.sc-trend.up{color:var(--green);}
+.sc-trend.dn{color:var(--red);}
+
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:18px;margin-bottom:16px;box-shadow:0 2px 12px var(--shadow);}
+.card-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
+.card-title{font-family:'Syne',sans-serif;font-size:14px;font-weight:800;}
+.card-action{font-size:12px;font-weight:700;color:var(--teal);cursor:pointer;}
+
+/* ── BUTTONS ── */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 18px;border:none;border-radius:10px;font-family:'Syne',sans-serif;font-size:13px;font-weight:800;cursor:pointer;transition:all .18s;}
+.btn-teal{background:linear-gradient(135deg,var(--teal-dk),var(--teal));color:#0A1F1C;}
+.btn-ghost{background:transparent;border:1px solid var(--border);color:var(--muted);}
+.btn-red{background:var(--red);color:#fff;}
+.btn-orange{background:var(--orange);color:#fff;}
+.btn-wa{background:#25D366;color:#fff;}
+.btn-sm{padding:7px 13px;font-size:11px;}
+.btn-full{width:100%;}
+.btn:hover{filter:brightness(1.1);}
+.btn:active{transform:scale(.98);}
+
+/* ── FORM ── */
+.fg{margin-bottom:12px;}
+.fg label{display:block;font-size:10px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.8px;margin-bottom:4px;}
+input,select,textarea{width:100%;padding:10px 12px;background:var(--input-bg);border:1px solid var(--border);border-radius:var(--r-sm);color:var(--text);font-family:'DM Sans',sans-serif;font-size:13px;font-weight:600;outline:none;transition:border .2s;}
+input:focus,select:focus,textarea:focus{border-color:var(--teal);}
+input::placeholder{color:var(--border);font-weight:400;}
+select option{background:var(--bg2);}
+textarea{resize:vertical;min-height:80px;}
+
+/* ── TABLE ── */
+.tbl-wrap{overflow-x:auto;}
+table{width:100%;border-collapse:collapse;font-size:13px;}
+th{padding:10px 12px;text-align:left;font-size:10px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.8px;border-bottom:1px solid var(--border);white-space:nowrap;}
+td{padding:11px 12px;border-bottom:1px solid var(--border);vertical-align:middle;}
+tr:last-child td{border-bottom:none;}
+tr:hover td{background:var(--bg3);}
+
+/* ── BADGES ── */
+.badge{display:inline-block;padding:3px 9px;border-radius:20px;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.4px;}
+.b-teal{background:rgba(0,201,167,.12);color:var(--teal);border:1px solid rgba(0,201,167,.2);}
+.b-gold{background:rgba(255,213,79,.12);color:#c8900a;border:1px solid rgba(255,213,79,.25);}
+.b-orange{background:rgba(255,112,67,.12);color:var(--orange);border:1px solid rgba(255,112,67,.2);}
+.b-pink{background:rgba(240,98,146,.12);color:var(--pink);border:1px solid rgba(240,98,146,.2);}
+.b-green{background:rgba(102,187,106,.12);color:var(--green);border:1px solid rgba(102,187,106,.2);}
+.b-purple{background:rgba(124,77,255,.12);color:var(--purple);border:1px solid rgba(124,77,255,.2);}
+.b-grey{background:rgba(92,158,148,.1);color:var(--muted);border:1px solid rgba(92,158,148,.2);}
+
+/* ── CALENDAR ── */
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:10px;}
+.cal-day-hd{text-align:center;font-size:10px;font-weight:800;color:var(--muted);text-transform:uppercase;padding:5px 0;}
+.cal-day{aspect-ratio:1;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;transition:all .15s;border:1px solid transparent;font-size:13px;font-weight:700;position:relative;}
+.cal-day:hover{background:var(--bg3);border-color:var(--border);}
+.cal-day.today{border-color:var(--teal);color:var(--teal);}
+.cal-day.has-data{background:rgba(0,201,167,.08);}
+.cal-day.has-data-hi{background:rgba(0,201,167,.2);}
+.cal-day.selected{background:var(--teal)!important;color:#0A1F1C!important;border-color:var(--teal)!important;}
+.cal-day.empty{visibility:hidden;}
+.cal-dot{width:4px;height:4px;border-radius:50%;background:var(--teal);margin-top:2px;}
+.cal-nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;}
+.cal-nav-btn{background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:6px 12px;font-size:13px;font-weight:700;cursor:pointer;color:var(--text);}
+.cal-month{font-family:'Syne',sans-serif;font-size:15px;font-weight:800;}
+
+/* day detail */
+.day-detail{background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:16px;margin-top:12px;display:none;}
+.day-detail.show{display:block;animation:fu .3s ease;}
+.dd-title{font-family:'Syne',sans-serif;font-size:14px;font-weight:800;margin-bottom:12px;color:var(--teal);}
+.dd-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px;}
+.dd-tile{background:var(--card);border-radius:8px;padding:10px;text-align:center;}
+.dd-val{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;}
+.dd-lbl{font-size:9px;color:var(--muted);text-transform:uppercase;margin-top:2px;}
+
+/* ── CUSTOMER CARDS ── */
+.cx-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px;margin-bottom:10px;transition:border-color .2s;cursor:pointer;}
+.cx-card:hover{border-color:var(--teal);}
+.cx-top{display:flex;align-items:center;gap:12px;margin-bottom:10px;}
+.cx-av{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:18px;font-weight:800;flex-shrink:0;border:2px solid var(--border);}
+.cx-name{font-family:'Syne',sans-serif;font-size:15px;font-weight:800;}
+.cx-id{font-size:10px;color:var(--muted);margin-top:2px;font-weight:700;letter-spacing:.5px;}
+.cx-meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;}
+.cx-info{flex:1;}
+.cx-actions{display:flex;gap:6px;flex-shrink:0;}
+.cx-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;}
+.cx-stat{background:var(--bg3);border-radius:8px;padding:8px;text-align:center;}
+.cx-sv{font-family:'Syne',sans-serif;font-size:16px;font-weight:800;}
+.cx-sl{font-size:9px;color:var(--muted);text-transform:uppercase;margin-top:2px;}
+
+/* ── LOYALTY TIERS ── */
+.tier-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:16px;}
+.tier-card{border-radius:12px;padding:16px;text-align:center;border:1px solid;}
+.tier-bronze{background:rgba(205,127,50,.08);border-color:rgba(205,127,50,.25);}
+.tier-silver{background:rgba(189,189,189,.08);border-color:rgba(189,189,189,.25);}
+.tier-gold{background:rgba(255,213,79,.08);border-color:rgba(255,213,79,.25);}
+.tier-platinum{background:rgba(0,201,167,.08);border-color:rgba(0,201,167,.25);}
+.tier-icon{font-size:32px;margin-bottom:8px;}
+.tier-name{font-family:'Syne',sans-serif;font-size:14px;font-weight:800;margin-bottom:4px;}
+.tier-range{font-size:11px;color:var(--muted);margin-bottom:6px;}
+.tier-count{font-family:'Syne',sans-serif;font-size:28px;font-weight:800;}
+
+/* ── CHART ── */
+.chart-wrap{position:relative;height:200px;margin-top:10px;}
+.bar-chart{display:flex;align-items:flex-end;gap:4px;height:180px;padding:0 4px;}
+.bar-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;}
+.bar{width:100%;border-radius:4px 4px 0 0;transition:height .5s ease;min-height:3px;cursor:pointer;}
+.bar-lbl{font-size:9px;color:var(--muted);text-align:center;white-space:nowrap;}
+.bar-val{font-size:9px;font-weight:800;color:var(--teal);}
+
+/* ── BROADCAST ── */
+.template-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:16px;}
+.tmpl-card{background:var(--bg3);border:2px solid var(--border);border-radius:12px;padding:14px;cursor:pointer;transition:all .2s;}
+.tmpl-card.selected{border-color:var(--teal);background:rgba(0,201,167,.06);}
+.tmpl-card:hover{border-color:var(--teal);}
+.tmpl-emoji{font-size:28px;margin-bottom:8px;}
+.tmpl-name{font-family:'Syne',sans-serif;font-size:13px;font-weight:800;margin-bottom:4px;}
+.tmpl-preview{font-size:11px;color:var(--muted);line-height:1.5;}
+
+/* audience filter */
+.aud-grid{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;}
+.aud-btn{padding:7px 14px;border:1px solid var(--border);border-radius:20px;font-size:12px;font-weight:700;cursor:pointer;background:var(--bg3);color:var(--muted);transition:all .2s;}
+.aud-btn.selected{background:rgba(0,201,167,.1);border-color:var(--teal);color:var(--teal);}
+
+/* ── AI INSIGHTS ── */
+.ai-insight-card{background:linear-gradient(135deg,var(--bg3),var(--bg2));border:1px solid var(--teal);border-radius:14px;padding:18px;margin-bottom:12px;position:relative;overflow:hidden;}
+.ai-insight-card::after{content:'🤖';position:absolute;right:14px;top:12px;font-size:22px;opacity:.2;}
+.ai-ic-label{font-size:10px;font-weight:800;color:var(--teal);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;}
+.ai-ic-msg{font-size:13px;color:var(--text);line-height:1.65;font-weight:500;}
+.ai-ic-action{display:inline-block;margin-top:10px;padding:5px 14px;background:rgba(0,201,167,.12);border:1px solid rgba(0,201,167,.25);border-radius:20px;font-size:11px;font-weight:800;color:var(--teal);cursor:pointer;}
+
+/* ── BIRTHDAY ── */
+.bday-row-item{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--border);}
+.bday-row-item:last-child{border-bottom:none;}
+.bday-av{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:15px;font-weight:800;background:rgba(240,98,146,.1);color:var(--pink);border:2px solid rgba(240,98,146,.2);}
+.bday-name{font-size:14px;font-weight:700;flex:1;}
+.bday-date{font-size:12px;color:var(--muted);}
+
+/* ── STAFF MGMT ── */
+.staff-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--border);}
+.staff-row:last-child{border-bottom:none;}
+.staff-av-admin{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:16px;font-weight:800;flex-shrink:0;}
+.staff-info{flex:1;}
+.staff-name-admin{font-size:14px;font-weight:700;}
+.staff-stats{font-size:11px;color:var(--muted);margin-top:2px;}
+.staff-actions{display:flex;gap:6px;}
+.icon-btn{background:var(--bg3);border:1px solid var(--border);border-radius:7px;width:30px;height:30px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:13px;transition:all .2s;}
+.icon-btn:hover{border-color:var(--teal);}
+.icon-btn.del:hover{border-color:var(--red);}
+
+/* ── MODAL ── */
+.modal-overlay{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.6);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:16px;}
+.modal-overlay.show{display:flex;}
+.modal-box{background:var(--bg2);border:1px solid var(--border);border-radius:20px;padding:24px;width:100%;max-width:480px;max-height:90vh;overflow-y:auto;animation:popIn .35s cubic-bezier(.34,1.56,.64,1);}
+@keyframes popIn{from{transform:scale(.8);opacity:0;}to{transform:scale(1);opacity:1;}}
+.modal-hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;}
+.modal-title{font-family:'Syne',sans-serif;font-size:16px;font-weight:800;}
+.modal-close{background:var(--bg3);border:none;color:var(--muted);width:28px;height:28px;border-radius:50%;cursor:pointer;font-size:14px;}
+
+/* ── SEARCH BAR ── */
+.search-bar{display:flex;gap:8px;margin-bottom:14px;}
+.search-bar input{flex:1;}
+.filter-select{width:auto;min-width:130px;}
+
+/* ── ALERT STRIP ── */
+.alert-strip{border-radius:10px;padding:12px 14px;margin-bottom:10px;display:flex;align-items:flex-start;gap:10px;}
+.alert-teal{background:rgba(0,201,167,.08);border:1px solid rgba(0,201,167,.2);}
+.alert-orange{background:rgba(255,112,67,.08);border:1px solid rgba(255,112,67,.2);}
+.alert-pink{background:rgba(240,98,146,.08);border:1px solid rgba(240,98,146,.2);}
+.alert-gold{background:rgba(255,213,79,.08);border:1px solid rgba(255,213,79,.2);}
+.alert-icon{font-size:20px;flex-shrink:0;}
+.alert-text{font-size:13px;line-height:1.55;flex:1;}
+.alert-action{font-size:11px;font-weight:800;color:var(--teal);cursor:pointer;margin-top:5px;display:inline-block;}
+
+/* ── SUPPORT ── */
+.support-footer{background:var(--bg2);border-top:1px solid var(--border);padding:12px 20px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;}
+.sf-left{font-size:10px;color:var(--muted);}
+.sf-left span{color:var(--teal);}
+.sf-btns{display:flex;gap:8px;}
+.sf-btn{padding:6px 14px;border-radius:20px;font-size:11px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:5px;border:1px solid var(--border);background:var(--bg3);transition:all .2s;}
+.sf-btn.wa{color:#25D366;border-color:rgba(37,211,102,.25);}
+.sf-btn.ig{color:#E1306C;border-color:rgba(225,48,108,.25);}
+
+/* ── TOAST ── */
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(10px);background:var(--bg2);border:1px solid var(--border);color:var(--text);padding:10px 22px;border-radius:30px;font-size:13px;font-weight:700;opacity:0;transition:all .3s;z-index:500;white-space:nowrap;box-shadow:0 8px 32px var(--shadow);}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+/* ── RESPONSIVE ── */
+@media(max-width:768px){
+  .sidebar{position:fixed;left:0;top:0;bottom:0;z-index:200;transform:translateX(-100%);}
+  .sidebar.open{transform:translateX(0);}
+  .menu-btn{display:block;}
+  .main-area{width:100%;}
+  .stats-grid{grid-template-columns:repeat(2,1fr);}
+  .cx-grid{grid-template-columns:repeat(2,1fr);}
+  .content{padding:14px;}
+  .tb-clock{display:none;}
+}
+@media(max-width:480px){
+  .stats-grid{grid-template-columns:repeat(2,1fr);}
+  .tier-grid{grid-template-columns:repeat(2,1fr);}
+}
+
+/* scrollbar */
+.content::-webkit-scrollbar{width:4px;}
+.content::-webkit-scrollbar-track{background:transparent;}
+.content::-webkit-scrollbar-thumb{background:var(--border);border-radius:4px;}
+</style>
+</head>
+<body>
+
+<!-- SPLASH -->
+<div id="splash">
+  <div class="sp-top">UNAYT</div><div class="sp-x">×</div>
+  <div class="sp-brands"><div class="sp-cc">Curly Creme</div><div class="sp-dv"></div><div class="sp-un">UNAYT</div></div>
+  <div class="sp-icon">⚙️</div>
+  <div class="sp-tag">Admin Dashboard</div>
+  <div class="sp-sub">OWNER ACCESS · CURLY CREME</div>
+</div>
+
+<!-- LOGIN -->
+<div id="login-screen">
+  <div class="login-box">
+    <div class="login-logo">🍦</div>
+    <div class="login-title">Admin Login</div>
+    <div class="login-sub">Curly Creme × UNAYT Dashboard</div>
+    <div class="login-fg"><label>Email</label><input class="login-inp" type="email" id="l-email" placeholder="currycremeadmin.unayt@gmail.com" value="currycremeadmin.unayt@gmail.com"></div>
+    <div class="login-fg"><label>Password</label><input class="login-inp" type="password" id="l-pass" placeholder="Enter password" value="admin2026"></div>
+    <div class="login-err" id="l-err"></div>
+    <button class="btn btn-teal btn-full" onclick="doLogin()">🔐 Login to Dashboard</button>
+    <div class="login-powered">Powered by <span>UNAYT</span> · unayt.co</div>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div id="app">
+  <!-- SIDEBAR -->
+  <div class="sidebar" id="sidebar">
+    <div class="sb-header">
+      <div class="sb-logo">🍦 Curly Creme</div>
+      <div class="sb-brand">Admin Panel · UNAYT</div>
+    </div>
+    <nav class="sb-nav">
+      <div class="sb-section">Main</div>
+      <div class="nav-item active" onclick="navTo('home',this)"><span class="ni">🏠</span>Dashboard</div>
+      <div class="nav-item" onclick="navTo('calendar',this)"><span class="ni">📅</span>Calendar</div>
+      <div class="nav-item" onclick="navTo('customers',this)"><span class="ni">👥</span>Customers</div>
+      <div class="sb-section">Engagement</div>
+      <div class="nav-item" onclick="navTo('loyalty',this)"><span class="ni">⭐</span>Loyalty</div>
+      <div class="nav-item" onclick="navTo('birthdays',this)"><span class="ni">🎂</span>Birthdays</div>
+      <div class="nav-item" onclick="navTo('broadcast',this)"><span class="ni">📲</span>Broadcast</div>
+      <div class="sb-section">Insights</div>
+      <div class="nav-item" onclick="navTo('analytics',this)"><span class="ni">📊</span>Analytics</div>
+      <div class="nav-item" onclick="navTo('ai',this)"><span class="ni">🤖</span>AI Insights</div>
+      <div class="sb-section">Manage</div>
+      <div class="nav-item" onclick="navTo('staff',this)"><span class="ni">👤</span>Staff</div>
+      <div class="nav-item" onclick="navTo('importexport',this)"><span class="ni">📥</span>Import/Export</div>
+      <div class="nav-item" onclick="navTo('settings',this)"><span class="ni">⚙️</span>Settings</div>
+    </nav>
+    <div class="sb-footer">
+      <div class="sb-logout" onclick="logout()">🚪 Logout</div>
+      <div style="font-size:10px;color:var(--muted);margin-top:8px;letter-spacing:.5px">Powered by <span style="color:var(--teal)">UNAYT</span></div>
+    </div>
+  </div>
+
+  <div class="sidebar-overlay" id="sb-overlay" onclick="closeSidebar()"></div>
+
+  <!-- MAIN -->
+  <div class="main-area">
+    <div class="top-bar">
+      <div class="tb-left">
+        <button class="menu-btn" onclick="toggleSidebar()">☰</button>
+        <div class="tb-title" id="tb-title">Dashboard</div>
+      </div>
+      <div class="tb-right">
+        <div class="tb-clock" id="tb-clock">--:--</div>
+        <button class="theme-toggle" onclick="toggleTheme()"><span id="theme-icon">☀️</span> <span id="theme-lbl">Light</span></button>
+      </div>
+    </div>
+
+    <div class="content" id="content">
+
+      <!-- ══ HOME ══ -->
+      <div class="panel active" id="panel-home">
+        <div class="page-hd"><h1>Good <span id="greeting">Morning</span>! 👋</h1><p id="home-date-sub">Loading...</p></div>
+        <!-- Alert strips -->
+        <div id="home-alerts"></div>
+        <!-- Stats -->
+        <div class="stats-grid" id="home-stats"></div>
+        <!-- Today overview -->
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;" id="home-bottom-grid">
+          <div class="card">
+            <div class="card-hd"><div class="card-title">📋 Today's Entries</div><div class="card-action" onclick="navTo('customers',document.querySelector('.nav-item:nth-child(4)'))">View all →</div></div>
+            <div id="today-entries"></div>
+          </div>
+          <div class="card">
+            <div class="card-hd"><div class="card-title">🏆 Staff Today</div></div>
+            <div id="home-staff-lb"></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-hd"><div class="card-title">📈 This Week</div></div>
+          <div class="chart-wrap"><div class="bar-chart" id="week-chart"></div></div>
+        </div>
+      </div>
+
+      <!-- ══ CALENDAR ══ -->
+      <div class="panel" id="panel-calendar">
+        <div class="page-hd"><h1>📅 Calendar View</h1><p>Tap any date to see that day's customer activity</p></div>
+        <div class="card">
+          <div class="cal-nav">
+            <button class="cal-nav-btn" onclick="calPrev()">← Prev</button>
+            <div class="cal-month" id="cal-month">March 2026</div>
+            <button class="cal-nav-btn" onclick="calNext()">Next →</button>
+          </div>
+          <div class="cal-grid" id="cal-grid"></div>
+          <div class="day-detail" id="day-detail">
+            <div class="dd-title" id="dd-title">Selected Day</div>
+            <div class="dd-grid">
+              <div class="dd-tile"><div class="dd-val" id="dd-total" style="color:var(--teal)">0</div><div class="dd-lbl">Total</div></div>
+              <div class="dd-tile"><div class="dd-val" id="dd-new" style="color:var(--green)">0</div><div class="dd-lbl">New</div></div>
+              <div class="dd-tile"><div class="dd-val" id="dd-ret" style="color:var(--orange)">0</div><div class="dd-lbl">Returning</div></div>
+            </div>
+            <div id="dd-list"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ CUSTOMERS ══ -->
+      <div class="panel" id="panel-customers">
+        <div class="page-hd"><h1>👥 All Customers</h1><p id="cx-count-sub">Loading...</p></div>
+        <div class="search-bar">
+          <input type="text" id="cx-search" placeholder="🔍 Search name, phone, ID..." oninput="renderCustomers()">
+          <select class="filter-select" id="cx-filter" onchange="renderCustomers()">
+            <option value="all">All Tiers</option>
+            <option value="Bronze">🥉 Bronze</option>
+            <option value="Silver">🥈 Silver</option>
+            <option value="Gold">🥇 Gold</option>
+            <option value="Platinum">💎 Platinum</option>
+          </select>
+          <select class="filter-select" id="cx-sort" onchange="renderCustomers()">
+            <option value="recent">Most Recent</option>
+            <option value="visits">Most Visits</option>
+            <option value="points">Most Points</option>
+            <option value="name">Name A-Z</option>
+          </select>
+        </div>
+        <div id="cx-list"></div>
+      </div>
+
+      <!-- ══ LOYALTY ══ -->
+      <div class="panel" id="panel-loyalty">
+        <div class="page-hd"><h1>⭐ Loyalty System</h1><p>Customer tiers based on visit count</p></div>
+        <div class="tier-grid" id="tier-overview"></div>
+        <div class="card">
+          <div class="card-hd"><div class="card-title">🏆 Leaderboard</div></div>
+          <div class="tbl-wrap"><table id="loyalty-table"><thead><tr><th>Rank</th><th>Customer</th><th>ID</th><th>Visits</th><th>Points</th><th>Tier</th><th>Last Visit</th></tr></thead><tbody id="loyalty-tbody"></tbody></table></div>
+        </div>
+      </div>
+
+      <!-- ══ BIRTHDAYS ══ -->
+      <div class="panel" id="panel-birthdays">
+        <div class="page-hd"><h1>🎂 Birthday Module</h1><p>Celebrate your customers on their special day</p></div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;">
+          <div class="card"><div class="card-hd"><div class="card-title">🎂 Today</div></div><div id="bd-today"></div></div>
+          <div class="card"><div class="card-hd"><div class="card-title">📅 This Week</div></div><div id="bd-week"></div></div>
+          <div class="card"><div class="card-hd"><div class="card-title">📆 This Month</div></div><div id="bd-month"></div></div>
+        </div>
+      </div>
+
+      <!-- ══ BROADCAST ══ -->
+      <div class="panel" id="panel-broadcast">
+        <div class="page-hd"><h1>📲 WhatsApp Broadcast</h1><p>Send messages to your customers</p></div>
+        <div class="card">
+          <div class="card-hd"><div class="card-title">📝 Select Template</div></div>
+          <div class="template-grid" id="tmpl-grid"></div>
+        </div>
+        <div class="card">
+          <div class="card-hd"><div class="card-title">🎯 Select Audience</div></div>
+          <div class="aud-grid" id="aud-grid"></div>
+          <div style="background:var(--bg3);border-radius:10px;padding:12px;margin-bottom:12px;">
+            <div style="font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.8px;margin-bottom:6px;">Preview Message</div>
+            <div id="msg-preview" style="font-size:13px;color:var(--text);line-height:1.65;white-space:pre-wrap;"></div>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;">
+            <div style="font-size:13px;color:var(--muted)">Recipients: <strong id="recip-count" style="color:var(--teal)">0</strong></div>
+            <button class="btn btn-wa" onclick="sendBroadcast()">📲 Open WhatsApp</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ ANALYTICS ══ -->
+      <div class="panel" id="panel-analytics">
+        <div class="page-hd"><h1>📊 Analytics</h1><p>Business insights for Curly Creme</p></div>
+        <div class="stats-grid" id="analytics-stats"></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;" id="analytics-charts">
+          <div class="card">
+            <div class="card-hd"><div class="card-title">📈 Daily Footfall (Last 14 Days)</div></div>
+            <div class="chart-wrap"><div class="bar-chart" id="footfall-chart"></div></div>
+          </div>
+          <div class="card">
+            <div class="card-hd"><div class="card-title">📍 Top Areas</div></div>
+            <div id="area-chart"></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-hd"><div class="card-title">🔁 Shift Analysis</div></div>
+          <div id="shift-analysis"></div>
+        </div>
+      </div>
+
+      <!-- ══ AI INSIGHTS ══ -->
+      <div class="panel" id="panel-ai">
+        <div class="page-hd"><h1>🤖 AI Insights</h1><p>Smart recommendations powered by Claude AI</p></div>
+        <div id="ai-insights-list"></div>
+        <button class="btn btn-teal" onclick="refreshAI()">🔄 Refresh Insights</button>
+      </div>
+
+      <!-- ══ STAFF ══ -->
+      <div class="panel" id="panel-staff">
+        <div class="page-hd"><h1>👤 Staff Management</h1><p>Manage your team and track performance</p></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;">
+          <div class="card">
+            <div class="card-hd"><div class="card-title">👥 Staff Members</div><button class="btn btn-teal btn-sm" onclick="openAddStaff()">+ Add</button></div>
+            <div id="staff-list"></div>
+          </div>
+          <div class="card">
+            <div class="card-hd"><div class="card-title">🏆 Monthly Leaderboard</div></div>
+            <div id="staff-lb"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ IMPORT/EXPORT ══ -->
+      <div class="panel" id="panel-importexport">
+        <div class="page-hd"><h1>📥 Import / Export</h1><p>Manage your customer data</p></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+          <div class="card">
+            <div class="card-hd"><div class="card-title">📤 Export Data</div></div>
+            <p style="font-size:13px;color:var(--muted);margin-bottom:14px;">Download your complete customer database</p>
+            <button class="btn btn-teal btn-full" onclick="exportCSV()" style="margin-bottom:8px">📊 Export as CSV</button>
+            <button class="btn btn-ghost btn-full" onclick="exportJSON()">📋 Export as JSON</button>
+          </div>
+          <div class="card">
+            <div class="card-hd"><div class="card-title">📥 Import from Petpooja</div></div>
+            <p style="font-size:13px;color:var(--muted);margin-bottom:14px;">Upload CSV/Excel from Petpooja billing software</p>
+            <div class="fg"><label>Select File (CSV)</label><input type="file" id="import-file" accept=".csv,.xlsx,.xls" style="padding:8px"></div>
+            <button class="btn btn-teal btn-full" onclick="importCSV()">📥 Import Customers</button>
+            <div id="import-result" style="margin-top:10px;font-size:12px;color:var(--teal);font-weight:700;"></div>
+          </div>
+        </div>
+        <div class="card" style="margin-top:16px">
+          <div class="card-hd"><div class="card-title">⚠️ Danger Zone</div></div>
+          <p style="font-size:13px;color:var(--muted);margin-bottom:14px;">These actions cannot be undone</p>
+          <button class="btn btn-red btn-sm" onclick="clearAllData()">🗑️ Clear All Customer Data</button>
+        </div>
+      </div>
+
+      <!-- ══ SETTINGS ══ -->
+      <div class="panel" id="panel-settings">
+        <div class="page-hd"><h1>⚙️ Settings</h1><p>Configure your Curly Creme CRM</p></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+          <div class="card">
+            <div class="card-hd"><div class="card-title">🔐 PIN Management</div></div>
+            <div class="fg"><label>Staff PIN (4 digits)</label><input type="text" id="s-staff-pin" maxlength="4" placeholder="e.g. 2026"></div>
+            <div class="fg"><label>Master PIN (emergency override)</label><input type="text" id="s-master-pin" maxlength="4" placeholder="e.g. 9999"></div>
+            <button class="btn btn-teal" onclick="savePins()">💾 Save PINs</button>
+          </div>
+          <div class="card">
+            <div class="card-hd"><div class="card-title">🏪 Shop Settings</div></div>
+            <div class="fg"><label>Shop Name</label><input type="text" id="s-shop-name" value="Curly Creme"></div>
+            <div class="fg"><label>City</label><input type="text" id="s-city" value="Hyderabad"></div>
+            <div class="fg"><label>Avg Order Value (₹)</label><input type="number" id="s-avg-order" placeholder="e.g. 150"></div>
+            <button class="btn btn-teal" onclick="saveShopSettings()">💾 Save Settings</button>
+          </div>
+          <div class="card">
+            <div class="card-hd"><div class="card-title">👤 Staff Names</div><button class="btn btn-teal btn-sm" onclick="openAddStaff()">+ Add</button></div>
+            <div id="settings-staff-list"></div>
+          </div>
+          <div class="card">
+            <div class="card-hd"><div class="card-title">📱 UNAYT Contact</div></div>
+            <p style="font-size:13px;color:var(--muted);margin-bottom:14px;">Need help? Reach UNAYT 24/7</p>
+            <a class="btn btn-wa btn-full" href="https://wa.me/917981839178" target="_blank" style="margin-bottom:8px;text-decoration:none;display:flex">💬 WhatsApp Support</a>
+            <a class="btn btn-ghost btn-full" href="https://instagram.com/unayt.co" target="_blank" style="text-decoration:none;display:flex">📸 Instagram</a>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- end content -->
+
+    <!-- SUPPORT FOOTER -->
+    <div class="support-footer">
+      <div class="sf-left">Powered by <span>UNAYT</span> · unayt.co · Admin v1.0</div>
+      <div class="sf-btns">
+        <a class="sf-btn wa" href="https://wa.me/917981839178" target="_blank">💬 Support</a>
+        <a class="sf-btn ig" href="https://instagram.com/unayt.co" target="_blank">📸 UNAYT</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CUSTOMER EDIT MODAL -->
+<div class="modal-overlay" id="cx-modal">
+  <div class="modal-box">
+    <div class="modal-hd"><div class="modal-title">✏️ Edit Customer</div><button class="modal-close" onclick="closeCxModal()">✕</button></div>
+    <div class="fg"><label>Full Name</label><input type="text" id="m-name"></div>
+    <div class="fg"><label>WhatsApp</label><input type="tel" id="m-phone" maxlength="10" placeholder="10-digit number"></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <div class="fg"><label>Birthday Day</label><select id="m-bd"><option value="">Day</option><script>for(let i=1;i<=31;i++)document.write(`<option value="${i}">${i}</option>`);</script></select></div>
+      <div class="fg"><label>Birthday Month</label><select id="m-bm"><option value="">Month</option><option value="1">January</option><option value="2">February</option><option value="3">March</option><option value="4">April</option><option value="5">May</option><option value="6">June</option><option value="7">July</option><option value="8">August</option><option value="9">September</option><option value="10">October</option><option value="11">November</option><option value="12">December</option></select></div>
+    </div>
+    <div class="fg"><label>Notes</label><textarea id="m-notes"></textarea></div>
+    <div class="fg"><label>Manual Points Adjustment</label><input type="number" id="m-points" placeholder="Current points"></div>
+    <input type="hidden" id="m-cid">
+    <div style="display:flex;gap:8px;margin-top:4px">
+      <button class="btn btn-teal" style="flex:1" onclick="saveCxEdit()">💾 Save</button>
+      <button class="btn btn-red btn-sm" onclick="deleteCustomer()">🗑️</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADD STAFF MODAL -->
+<div class="modal-overlay" id="staff-modal">
+  <div class="modal-box">
+    <div class="modal-hd"><div class="modal-title">➕ Add Staff Member</div><button class="modal-close" onclick="document.getElementById('staff-modal').classList.remove('show')">✕</button></div>
+    <div class="fg"><label>Staff Name</label><input type="text" id="new-staff-name" placeholder="e.g. Ravi"></div>
+    <button class="btn btn-teal btn-full" onclick="addStaff()">Add Staff Member</button>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+// ── CONFIG ─────────────────────────────────────────────
+const ADMIN_EMAIL='currycremeadmin.unayt@gmail.com';
+const ADMIN_PASS='admin2026';
+const MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const MONTHS_FULL=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const STAFF_COLORS=['#00C9A7','#FFD54F','#FF7043','#F06292','#7C4DFF','#26C6DA','#66BB6A'];
+const TIER=v=>v>=20?{n:'💎 Platinum',c:'teal'}:v>=10?{n:'🥇 Gold',c:'gold'}:v>=5?{n:'🥈 Silver',c:'grey'}:{n:'🥉 Bronze',c:'orange'};
+
+// ── DB ──────────────────────────────────────────────────
+// ── SUPABASE ─────────────────────────────────────────────
+const SB_URL='https://xegbdkppwgejnqbyfjes.supabase.co';
+const SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhlZ2Jka3Bwd2dlam5xYnlmamVzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM3MjUzNzMsImV4cCI6MjA4OTMwMTM3M30.BeR-awws91LFDHYOCC6MfsgccxklA1Bd9e86Tm8eosE';
+const SB_H={'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY,'Content-Type':'application/json','Prefer':'return=representation'};
+let _dbCache=null,_cfgCache=null;
+const toSB=c=>{const m={};
+  if(c.customerId!==undefined)m.customer_id=c.customerId;
+  if(c.name!==undefined)m.name=c.name;
+  if(c.phone!==undefined)m.phone=c.phone;
+  if(c.bdayDay!==undefined)m.bday_day=c.bdayDay;
+  if(c.bdayMonth!==undefined)m.bday_month=c.bdayMonth;
+  if(c.area!==undefined)m.area=c.area;
+  if(c.notes!==undefined)m.notes=c.notes;
+  if(c.referredBy!==undefined)m.referred_by=c.referredBy;
+  if(c.visits!==undefined)m.visits=c.visits;
+  if(c.points!==undefined)m.points=c.points;
+  if(c.bulkOrders!==undefined)m.bulk_orders=c.bulkOrders;
+  if(c.lastBulkWeight!==undefined)m.last_bulk_weight=c.lastBulkWeight;
+  if(c.lastBill!==undefined)m.last_bill=c.lastBill;
+  if(c.addedBy!==undefined)m.added_by=c.addedBy;
+  if(c.addedShift!==undefined)m.added_shift=c.addedShift;
+  if(c.addedAt!==undefined)m.added_at=c.addedAt;
+  if(c.addedDate!==undefined)m.added_date=c.addedDate;
+  if(c.lastVisit!==undefined)m.last_visit=c.lastVisit;
+  return m;};
+const fromSB=r=>({customerId:r.customer_id,name:r.name,phone:r.phone,bdayDay:r.bday_day,bdayMonth:r.bday_month,area:r.area,notes:r.notes,referredBy:r.referred_by,visits:r.visits||1,points:r.points||0,bulkOrders:r.bulk_orders||0,lastBulkWeight:r.last_bulk_weight,lastBill:r.last_bill,addedBy:r.added_by,addedShift:r.added_shift,addedAt:r.added_at,addedDate:r.added_date,lastVisit:r.last_visit});
+const DB={
+  load:()=>_dbCache||JSON.parse(localStorage.getItem('cc_customers')||'[]'),
+  sync:async()=>{
+    try{const r=await fetch(SB_URL+'/rest/v1/customers?select=*&order=created_at.desc',{headers:SB_H});const d=await r.json();if(Array.isArray(d)){_dbCache=d.map(fromSB);localStorage.setItem('cc_customers',JSON.stringify(_dbCache));}}catch(e){console.warn('DB sync failed');}
+    return DB.load();},
+  update:async(customerId,data)=>{
+    const db=DB.load();const idx=db.findIndex(c=>c.customerId===customerId);
+    if(idx>-1){db[idx]={...db[idx],...data};_dbCache=db;localStorage.setItem('cc_customers',JSON.stringify(db));}
+    try{await fetch(SB_URL+'/rest/v1/customers?customer_id=eq.'+customerId,{method:'PATCH',headers:{...SB_H,Prefer:'return=minimal'},body:JSON.stringify(toSB(data))});}catch(e){console.warn('Update failed',e);}},
+  delete:async(customerId)=>{
+    const db=DB.load().filter(c=>c.customerId!==customerId);_dbCache=db;localStorage.setItem('cc_customers',JSON.stringify(db));
+    try{await fetch(SB_URL+'/rest/v1/customers?customer_id=eq.'+customerId,{method:'DELETE',headers:SB_H});}catch(e){console.warn('Delete failed',e);}}
+};
+const CFG={
+  load:()=>_cfgCache||JSON.parse(localStorage.getItem('cc_config')||'{"staffPin":"2026","masterPin":"9999","staffList":["Manager"],"shopName":"Curly Creme","city":"Hyderabad","avgOrder":150}'),
+  sync:async()=>{
+    try{const r=await fetch(SB_URL+'/rest/v1/config?select=*&limit=1',{headers:SB_H});const d=await r.json();
+    if(Array.isArray(d)&&d.length){_cfgCache={staffPin:d[0].staff_pin||'2026',masterPin:d[0].master_pin||'9999',staffList:d[0].staff_list||['Manager'],shopName:d[0].shop_name||'Curly Creme',city:d[0].city||'Hyderabad',avgOrder:d[0].avg_order||150};localStorage.setItem('cc_config',JSON.stringify(_cfgCache));}}catch(e){console.warn('Config sync failed');}
+    return CFG.load();},
+  save:async(c)=>{
+    _cfgCache=c;localStorage.setItem('cc_config',JSON.stringify(c));
+    try{await fetch(SB_URL+'/rest/v1/config?id=not.is.null',{method:'PATCH',headers:{...SB_H,Prefer:'return=minimal'},body:JSON.stringify({staff_pin:c.staffPin,master_pin:c.masterPin,staff_list:c.staffList,shop_name:c.shopName,city:c.city,avg_order:c.avgOrder})});}catch(e){console.warn('Config save failed',e);}}
+};
+
+// ── CLOCK ───────────────────────────────────────────────
+function startClock(){
+  const tick=()=>{
+    const now=new Date();
+    document.getElementById('tb-clock').textContent=now.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit',hour12:true});
+    const h=now.getHours();
+    document.getElementById('greeting').textContent=h<12?'Morning':h<17?'Afternoon':'Evening';
+    document.getElementById('home-date-sub').textContent=now.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  };
+  tick();setInterval(tick,1000);
+}
+
+// ── SPLASH → LOGIN ──────────────────────────────────────
+setTimeout(()=>{
+  document.getElementById('splash').style.display='none';
+  document.getElementById('login-screen').classList.add('show');
+},3000);
+
+// ── LOGIN ───────────────────────────────────────────────
+async function doLogin(){
+  const email=document.getElementById('l-email').value.trim();
+  const pass=document.getElementById('l-pass').value.trim();
+  if(email===ADMIN_EMAIL&&pass===ADMIN_PASS){
+    document.getElementById('login-screen').classList.remove('show');
+    document.getElementById('app').classList.add('show');
+    startClock();
+    // Show loading state then sync from Supabase
+    document.getElementById('tb-title').textContent='⏳ Loading data...';
+    try{
+      await Promise.all([DB.sync(), CFG.sync()]);
+    }catch(e){
+      console.warn('Initial sync failed, using cached data');
+    }
+    document.getElementById('tb-title').textContent='Dashboard';
+    renderHome();
+  } else {
+    document.getElementById('l-err').textContent='❌ Invalid email or password';
+    setTimeout(()=>document.getElementById('l-err').textContent='',3000);
+  }
+}
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&document.getElementById('login-screen').classList.contains('show'))doLogin();});
+
+function logout(){document.getElementById('app').classList.remove('show');document.getElementById('login-screen').classList.add('show');}
+
+// ── THEME ───────────────────────────────────────────────
+let theme='dark';
+function toggleTheme(){
+  theme=theme==='dark'?'light':'dark';
+  document.documentElement.setAttribute('data-theme',theme);
+  document.getElementById('theme-icon').textContent=theme==='dark'?'☀️':'🌙';
+  document.getElementById('theme-lbl').textContent=theme==='dark'?'Light':'Dark';
+}
+
+// ── SIDEBAR ─────────────────────────────────────────────
+function toggleSidebar(){document.getElementById('sidebar').classList.toggle('open');document.getElementById('sb-overlay').classList.toggle('show');}
+function closeSidebar(){document.getElementById('sidebar').classList.remove('open');document.getElementById('sb-overlay').classList.remove('show');}
+
+// ── NAV ─────────────────────────────────────────────────
+const panelTitles={home:'Dashboard',calendar:'Calendar View',customers:'All Customers',loyalty:'Loyalty System',birthdays:'Birthday Module',broadcast:'WhatsApp Broadcast',analytics:'Analytics',ai:'AI Insights',staff:'Staff Management',importexport:'Import / Export',settings:'Settings'};
+function navTo(id,el){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('panel-'+id).classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  if(el)el.classList.add('active');
+  document.getElementById('tb-title').textContent=panelTitles[id]||id;
+  closeSidebar();
+  // render on navigate
+  // Sync from Supabase on every panel switch
+  DB.sync().then(()=>{
+    const renders={home:renderHome,calendar:renderCalendar,customers:renderCustomers,loyalty:renderLoyalty,birthdays:renderBirthdays,broadcast:renderBroadcast,analytics:renderAnalytics,ai:renderAI,staff:renderStaff,settings:renderSettings};
+    if(renders[id])renders[id]();
+  });
+}
+
+// ── HOME ─────────────────────────────────────────────────
+function renderHome(){
+  const db=DB.load();
+  const today=new Date().toISOString().split('T')[0];
+  const todayList=db.filter(c=>c.lastVisit===today);
+  const newToday=todayList.filter(c=>c.visits===1).length;
+  const retToday=todayList.filter(c=>c.visits>1).length;
+  const bulkToday=todayList.filter(c=>c.bulkOrders>0).length;
+  const thirtyAgo=new Date();thirtyAgo.setDate(thirtyAgo.getDate()-30);
+  const inactive=db.filter(c=>c.lastVisit&&new Date(c.lastVisit)<thirtyAgo).length;
+  const td=new Date().getDate(),tm=new Date().getMonth()+1;
+  const bdToday=db.filter(c=>c.bdayDay&&c.bdayMonth&&parseInt(c.bdayDay)===td&&parseInt(c.bdayMonth)===tm);
+
+  // alerts
+  let alerts='';
+  if(bdToday.length) alerts+=`<div class="alert-strip alert-pink"><div class="alert-icon">🎂</div><div class="alert-text"><strong>${bdToday.map(c=>c.name).join(', ')}</strong> has a birthday today! <span class="alert-action" onclick="navTo('birthdays',null)">Send wish →</span></div></div>`;
+  if(inactive>0) alerts+=`<div class="alert-strip alert-orange"><div class="alert-icon">😴</div><div class="alert-text"><strong>${inactive} customers</strong> haven't visited in 30+ days. <span class="alert-action" onclick="navTo('broadcast',null)">Send win-back offer →</span></div></div>`;
+  const goldUp=db.filter(c=>c.visits>=10&&c.visits<=12).length;
+  if(goldUp>0) alerts+=`<div class="alert-strip alert-gold"><div class="alert-icon">⭐</div><div class="alert-text"><strong>${goldUp} customers</strong> recently reached Gold tier. Consider rewarding them! <span class="alert-action" onclick="navTo('loyalty',null)">View →</span></div></div>`;
+  document.getElementById('home-alerts').innerHTML=alerts;
+
+  // stats
+  const cfg=CFG.load();
+  const avgOrder=cfg.avgOrder||150;
+  document.getElementById('home-stats').innerHTML=`
+    <div class="stat-card teal"><div class="sc-icon">👥</div><div class="sc-val" style="color:var(--teal)">${db.length}</div><div class="sc-lbl">Total Customers</div></div>
+    <div class="stat-card green"><div class="sc-icon">🆕</div><div class="sc-val" style="color:var(--green)">${newToday}</div><div class="sc-lbl">New Today</div></div>
+    <div class="stat-card orange"><div class="sc-icon">🔄</div><div class="sc-val" style="color:var(--orange)">${retToday}</div><div class="sc-lbl">Returning Today</div></div>
+    <div class="stat-card gold"><div class="sc-icon">💰</div><div class="sc-val" style="color:var(--gold)">₹${(todayList.length*avgOrder).toLocaleString('en-IN')}</div><div class="sc-lbl">Est. Revenue Today</div></div>
+    <div class="stat-card pink"><div class="sc-icon">🎂</div><div class="sc-val" style="color:var(--pink)">${bdToday.length}</div><div class="sc-lbl">Birthdays Today</div></div>
+    <div class="stat-card purple"><div class="sc-icon">📦</div><div class="sc-val" style="color:var(--purple)">${bulkToday}</div><div class="sc-lbl">Bulk Orders Today</div></div>`;
+
+  // today entries
+  const tEl=document.getElementById('today-entries');
+  if(!todayList.length){tEl.innerHTML=`<div style="text-align:center;color:var(--muted);font-size:13px;padding:20px 0">No entries today yet</div>`;}
+  else tEl.innerHTML=todayList.reverse().slice(0,5).map(c=>`
+    <div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--border)">
+      <div style="width:32px;height:32px;border-radius:50%;background:rgba(0,201,167,.1);color:var(--teal);display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:13px;font-weight:800">${c.name[0].toUpperCase()}</div>
+      <div style="flex:1"><div style="font-size:13px;font-weight:700">${c.name}</div><div style="font-size:10px;color:var(--muted)">${c.customerId} · ${c.visits===1?'New':'Visit #'+c.visits}</div></div>
+      <div class="badge ${c.visits===1?'b-teal':'b-orange'}">${c.visits===1?'New':'Return'}</div>
+    </div>`).join('');
+
+  // staff lb
+  const cfg2=CFG.load();
+  const counts={};cfg2.staffList.forEach(s=>counts[s]=0);
+  todayList.forEach(c=>{if(c.addedBy)counts[c.addedBy]=(counts[c.addedBy]||0)+1;});
+  const sorted=Object.entries(counts).sort((a,b)=>b[1]-a[1]);
+  const medals=['🥇','🥈','🥉'];
+  document.getElementById('home-staff-lb').innerHTML=sorted.length?sorted.map(([n,cnt],i)=>`
+    <div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--border)">
+      <div style="font-size:16px;width:24px;text-align:center">${medals[i]||i+1}</div>
+      <div style="width:32px;height:32px;border-radius:50%;background:${STAFF_COLORS[cfg2.staffList.indexOf(n)%STAFF_COLORS.length]}22;color:${STAFF_COLORS[cfg2.staffList.indexOf(n)%STAFF_COLORS.length]};display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:13px;font-weight:800">${n[0].toUpperCase()}</div>
+      <div style="flex:1;font-size:13px;font-weight:700">${n}</div>
+      <div style="font-family:'Syne',sans-serif;font-size:18px;font-weight:800;color:var(--teal)">${cnt}</div>
+    </div>`).join(''):`<div style="text-align:center;color:var(--muted);font-size:13px;padding:20px 0">No entries today</div>`;
+
+  // week chart
+  renderWeekChart();
+}
+
+function renderWeekChart(){
+  const db=DB.load();
+  const days=[];
+  for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);days.push(d.toISOString().split('T')[0]);}
+  const counts=days.map(d=>({d,n:db.filter(c=>c.lastVisit===d).length}));
+  const max=Math.max(...counts.map(c=>c.n),1);
+  document.getElementById('week-chart').innerHTML=counts.map(({d,n})=>{
+    const h=Math.max((n/max)*160,3);
+    const label=new Date(d).toLocaleDateString('en-IN',{weekday:'short'});
+    return `<div class="bar-col">
+      <div class="bar-val">${n||''}</div>
+      <div class="bar" style="height:${h}px;background:linear-gradient(180deg,var(--teal),var(--teal-dk))"></div>
+      <div class="bar-lbl">${label}</div>
+    </div>`;
+  }).join('');
+}
+
+// ── CALENDAR ────────────────────────────────────────────
+let calYear=new Date().getFullYear(),calMonth=new Date().getMonth();
+function renderCalendar(){
+  const db=DB.load();
+  const firstDay=new Date(calYear,calMonth,1).getDay();
+  const daysInMonth=new Date(calYear,calMonth+1,0).getDate();
+  const today=new Date().toISOString().split('T')[0];
+  document.getElementById('cal-month').textContent=new Date(calYear,calMonth).toLocaleDateString('en-IN',{month:'long',year:'numeric'});
+  const dayNames=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  let html=dayNames.map(d=>`<div class="cal-day-hd">${d}</div>`).join('');
+  for(let i=0;i<firstDay;i++)html+=`<div class="cal-day empty"></div>`;
+  for(let d=1;d<=daysInMonth;d++){
+    const dateStr=`${calYear}-${String(calMonth+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    const count=db.filter(c=>c.lastVisit===dateStr).length;
+    const isToday=dateStr===today;
+    const cls=['cal-day',isToday?'today':'',count>5?'has-data-hi':count>0?'has-data':''].filter(Boolean).join(' ');
+    html+=`<div class="${cls}" onclick="showDayDetail('${dateStr}')">${d}${count>0?`<div class="cal-dot"></div>`:''}`;
+    html+=`</div>`;
+  }
+  document.getElementById('cal-grid').innerHTML=html;
+}
+function calPrev(){calMonth--;if(calMonth<0){calMonth=11;calYear--;}renderCalendar();}
+function calNext(){calMonth++;if(calMonth>11){calMonth=0;calYear++;}renderCalendar();}
+function showDayDetail(dateStr){
+  const db=DB.load();
+  const list=db.filter(c=>c.lastVisit===dateStr);
+  const nw=list.filter(c=>c.visits===1).length;
+  const rt=list.filter(c=>c.visits>1).length;
+  const dd=document.getElementById('day-detail');
+  document.getElementById('dd-title').textContent=new Date(dateStr+'T12:00:00').toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  document.getElementById('dd-total').textContent=list.length;
+  document.getElementById('dd-new').textContent=nw;
+  document.getElementById('dd-ret').textContent=rt;
+  document.getElementById('dd-list').innerHTML=list.length?list.slice(0,5).map(c=>`
+    <div style="display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--border)">
+      <div style="font-size:13px;font-weight:700;flex:1">${c.name} <span style="font-size:10px;color:var(--muted)">${c.customerId}</span></div>
+      <div class="badge ${c.visits===1?'b-teal':'b-orange'}">${c.visits===1?'New':'Ret.'}</div>
+    </div>`).join(''):`<div style="color:var(--muted);font-size:13px;text-align:center;padding:12px 0">No entries this day</div>`;
+  dd.classList.add('show');
+  document.querySelectorAll('.cal-day').forEach(d=>d.classList.remove('selected'));
+}
+
+// ── CUSTOMERS ────────────────────────────────────────────
+function renderCustomers(){
+  const db=DB.load();
+  const q=document.getElementById('cx-search').value.trim().toLowerCase();
+  const filter=document.getElementById('cx-filter').value;
+  const sort=document.getElementById('cx-sort').value;
+  let list=db.filter(c=>{
+    const matchQ=!q||c.name.toLowerCase().includes(q)||c.phone.includes(q)||c.customerId.toLowerCase().includes(q);
+    const t=TIER(c.visits||0).n;
+    const matchF=filter==='all'||t.includes(filter);
+    return matchQ&&matchF;
+  });
+  if(sort==='visits')list.sort((a,b)=>(b.visits||0)-(a.visits||0));
+  else if(sort==='points')list.sort((a,b)=>(b.points||0)-(a.points||0));
+  else if(sort==='name')list.sort((a,b)=>a.name.localeCompare(b.name));
+  else list.sort((a,b)=>new Date(b.lastVisit||0)-new Date(a.lastVisit||0));
+  document.getElementById('cx-count-sub').textContent=`${list.length} of ${db.length} customers`;
+  const el=document.getElementById('cx-list');
+  if(!list.length){el.innerHTML=`<div style="text-align:center;color:var(--muted);font-size:13px;padding:40px 0">No customers found</div>`;return;}
+  const tier=c=>TIER(c.visits||0);
+  el.innerHTML=list.map(c=>`
+    <div class="cx-card" onclick="openCxModal('${c.customerId}')">
+      <div class="cx-top">
+        <div class="cx-av" style="background:rgba(0,201,167,.1);color:var(--teal)">${c.name[0].toUpperCase()}</div>
+        <div class="cx-info">
+          <div class="cx-name">${c.name}</div>
+          <div class="cx-id">${c.customerId} · +91 ${c.phone}</div>
+          <div class="cx-meta" style="margin-top:5px">
+            <span class="badge b-${tier(c).c}">${tier(c).n}</span>
+            ${c.bdayDay&&c.bdayMonth?`<span class="badge b-pink">🎂 ${c.bdayDay} ${MONTHS[c.bdayMonth-1]}</span>`:''}
+            ${c.area&&c.area!=='Not specified'?`<span class="badge b-grey">📍 ${c.area}</span>`:''}
+            ${c.bulkOrders>0?`<span class="badge b-gold">📦 Bulk</span>`:''}
+          </div>
+        </div>
+        <div class="cx-actions">
+          <a class="icon-btn" href="https://wa.me/91${c.phone}" target="_blank">💬</a>
+        </div>
+      </div>
+      <div class="cx-grid">
+        <div class="cx-stat"><div class="cx-sv" style="color:var(--teal)">${c.visits||0}</div><div class="cx-sl">Visits</div></div>
+        <div class="cx-stat"><div class="cx-sv" style="color:var(--gold)">${c.points||0}</div><div class="cx-sl">Points</div></div>
+        <div class="cx-stat"><div class="cx-sv" style="color:var(--muted);font-size:11px">${c.lastVisit||'—'}</div><div class="cx-sl">Last Visit</div></div>
+        <div class="cx-stat"><div class="cx-sv" style="color:var(--orange);font-size:11px">${c.addedBy||'—'}</div><div class="cx-sl">Added By</div></div>
+      </div>
+      ${c.notes?`<div style="font-size:12px;color:var(--muted);margin-top:8px;font-style:italic">💬 ${c.notes}</div>`:''}
+    </div>`).join('');
+}
+
+function openCxModal(id){
+  const c=DB.load().find(x=>x.customerId===id);
+  if(!c)return;
+  document.getElementById('m-cid').value=id;
+  document.getElementById('m-name').value=c.name;
+  document.getElementById('m-phone').value=c.phone;
+  document.getElementById('m-bd').value=c.bdayDay||'';
+  document.getElementById('m-bm').value=c.bdayMonth||'';
+  document.getElementById('m-notes').value=c.notes||'';
+  document.getElementById('m-points').value=c.points||0;
+  document.getElementById('cx-modal').classList.add('show');
+}
+function closeCxModal(){document.getElementById('cx-modal').classList.remove('show');}
+async function saveCxEdit(){
+  const id=document.getElementById('m-cid').value;
+  const name=document.getElementById('m-name').value.trim();
+  const phone=document.getElementById('m-phone').value.replace(/\D/g,'');
+  const bd=document.getElementById('m-bd').value;
+  const bm=document.getElementById('m-bm').value;
+  const notes=document.getElementById('m-notes').value.trim();
+  const points=parseInt(document.getElementById('m-points').value)||0;
+  if(!name||phone.length!==10){toast('⚠️ Check name and phone');return;}
+  const db=DB.load();
+  const dup=db.find(c=>c.phone===phone&&c.customerId!==id);
+  if(dup){toast('⚠️ Phone already used by '+dup.name);return;}
+  await DB.update(id,{name,phone,bdayDay:bd||null,bdayMonth:bm||null,notes,points});
+  closeCxModal();renderCustomers();toast('✅ Customer updated!');
+}
+async function deleteCustomer(){
+  const id=document.getElementById('m-cid').value;
+  if(!confirm('Delete this customer? This cannot be undone.'))return;
+  await DB.delete(id);closeCxModal();renderCustomers();toast('🗑️ Customer deleted');
+}
+
+// ── LOYALTY ──────────────────────────────────────────────
+function renderLoyalty(){
+  const db=DB.load();
+  const bronze=db.filter(c=>(c.visits||0)<5).length;
+  const silver=db.filter(c=>(c.visits||0)>=5&&(c.visits||0)<10).length;
+  const gold=db.filter(c=>(c.visits||0)>=10&&(c.visits||0)<20).length;
+  const plat=db.filter(c=>(c.visits||0)>=20).length;
+  document.getElementById('tier-overview').innerHTML=`
+    <div class="tier-card tier-bronze"><div class="tier-icon">🥉</div><div class="tier-name">Bronze</div><div class="tier-range">1–4 visits</div><div class="tier-count" style="color:#cd7f32">${bronze}</div></div>
+    <div class="tier-card tier-silver"><div class="tier-icon">🥈</div><div class="tier-name">Silver</div><div class="tier-range">5–9 visits</div><div class="tier-count" style="color:#bdbdbd">${silver}</div></div>
+    <div class="tier-card tier-gold"><div class="tier-icon">🥇</div><div class="tier-name">Gold</div><div class="tier-range">10–19 visits</div><div class="tier-count" style="color:var(--gold)">${gold}</div></div>
+    <div class="tier-card tier-platinum"><div class="tier-icon">💎</div><div class="tier-name">Platinum</div><div class="tier-range">20+ visits</div><div class="tier-count" style="color:var(--teal)">${plat}</div></div>`;
+  const sorted=[...db].sort((a,b)=>(b.visits||0)-(a.visits||0)).slice(0,20);
+  document.getElementById('loyalty-tbody').innerHTML=sorted.map((c,i)=>{
+    const t=TIER(c.visits||0);
+    return `<tr>
+      <td><strong>${i+1}</strong></td>
+      <td><strong>${c.name}</strong></td>
+      <td style="color:var(--teal);font-weight:700">${c.customerId}</td>
+      <td><strong style="color:var(--teal)">${c.visits||0}</strong></td>
+      <td><strong style="color:var(--gold)">${c.points||0}</strong></td>
+      <td><span class="badge b-${t.c}">${t.n}</span></td>
+      <td style="color:var(--muted)">${c.lastVisit||'—'}</td>
+    </tr>`;
+  }).join('');
+}
+
+// ── BIRTHDAYS ────────────────────────────────────────────
+function renderBirthdays(){
+  const db=DB.load();
+  const now=new Date();
+  const td=now.getDate(),tm=now.getMonth()+1;
+  const bdToday=db.filter(c=>c.bdayDay&&c.bdayMonth&&parseInt(c.bdayDay)===td&&parseInt(c.bdayMonth)===tm);
+  const bdWeek=db.filter(c=>{
+    if(!c.bdayDay||!c.bdayMonth)return false;
+    for(let i=0;i<=7;i++){const nd=new Date(now);nd.setDate(now.getDate()+i);if(nd.getDate()===parseInt(c.bdayDay)&&nd.getMonth()+1===parseInt(c.bdayMonth))return true;}
+    return false;
+  });
+  const bdMonth=db.filter(c=>c.bdayMonth&&parseInt(c.bdayMonth)===tm);
+  const bdRow=(c,showDay=false)=>`
+    <div class="bday-row-item">
+      <div class="bday-av">${c.name[0].toUpperCase()}</div>
+      <div style="flex:1"><div class="bday-name">${c.name}</div><div class="bday-date">${c.bdayDay} ${MONTHS[c.bdayMonth-1]}${showDay?' · +91 '+c.phone:''}</div></div>
+      <a class="btn btn-wa btn-sm" href="https://wa.me/91${c.phone}?text=🎂 Happy Birthday ${encodeURIComponent(c.name)}! Wishing you a wonderful day. Come celebrate with a scoop at Curly Creme! 🍦" target="_blank">Wish 💬</a>
+    </div>`;
+  ['today','week','month'].forEach((k,i)=>{
+    const list=[bdToday,bdWeek,bdMonth][i];
+    document.getElementById('bd-'+k).innerHTML=list.length?list.map(c=>bdRow(c,true)).join(''):`<div style="text-align:center;color:var(--muted);font-size:13px;padding:20px 0">No birthdays ${k==='today'?'today':k==='week'?'this week':'this month'}</div>`;
+  });
+}
+
+// ── BROADCAST ────────────────────────────────────────────
+const TEMPLATES=[
+  {emoji:'🎁',name:'Special Offer',msg:`Hey {name}! 🍦\n\nGreat news from Curly Creme!\nWe have a special offer just for you this week.\n\nCome visit us and treat yourself! 😊`},
+  {emoji:'🆕',name:'New Flavour',msg:`Hi {name}! 🍦\n\nExciting news — we just launched a NEW flavour at Curly Creme!\n\nBe one of the first to try it. Come visit us soon! ✨`},
+  {emoji:'🎂',name:'Birthday Wish',msg:`🎂 Happy Birthday {name}!\n\nWishing you a wonderful day filled with joy!\n\nCome celebrate with a special scoop at Curly Creme — you deserve it! 🍦`},
+  {emoji:'⭐',name:'Loyalty Reward',msg:`Hi {name}! ⭐\n\nYou're one of our most valued customers at Curly Creme!\n\nAs a token of our appreciation, we have a special reward waiting for you. Come visit us! 🎁`},
+  {emoji:'😍',name:'We Miss You',msg:`Hi {name}! 🍦\n\nIt's been a while — we miss you at Curly Creme!\n\nCome back and treat yourself to your favourite scoop. We'd love to see you! 💚`},
+];
+const AUDIENCES=[
+  {label:'All Customers',fn:db=>db},
+  {label:'Birthday This Month',fn:db=>db.filter(c=>c.bdayMonth&&parseInt(c.bdayMonth)===new Date().getMonth()+1)},
+  {label:'Gold & Platinum',fn:db=>db.filter(c=>(c.visits||0)>=10)},
+  {label:'Inactive 30+ Days',fn:db=>{const d=new Date();d.setDate(d.getDate()-30);return db.filter(c=>c.lastVisit&&new Date(c.lastVisit)<d);}},
+  {label:'New (1–2 visits)',fn:db=>db.filter(c=>(c.visits||0)<=2)},
+  {label:'Bulk Buyers',fn:db=>db.filter(c=>c.bulkOrders>0)},
+];
+let selTmpl=0,selAud=0;
+function renderBroadcast(){
+  document.getElementById('tmpl-grid').innerHTML=TEMPLATES.map((t,i)=>`
+    <div class="tmpl-card ${i===selTmpl?'selected':''}" onclick="selectTmpl(${i})">
+      <div class="tmpl-emoji">${t.emoji}</div>
+      <div class="tmpl-name">${t.name}</div>
+      <div class="tmpl-preview">${t.msg.replace('{name}','Customer').substring(0,60)}...</div>
+    </div>`).join('');
+  document.getElementById('aud-grid').innerHTML=AUDIENCES.map((a,i)=>`
+    <div class="aud-btn ${i===selAud?'selected':''}" onclick="selectAud(${i})">${a.label} (${a.fn(DB.load()).length})</div>`).join('');
+  updatePreview();
+}
+function selectTmpl(i){selTmpl=i;renderBroadcast();}
+function selectAud(i){selAud=i;renderBroadcast();}
+function updatePreview(){
+  const db=DB.load();
+  const recipients=AUDIENCES[selAud].fn(db);
+  document.getElementById('recip-count').textContent=recipients.length;
+  document.getElementById('msg-preview').textContent=TEMPLATES[selTmpl].msg.replace('{name}','[Customer Name]');
+}
+function sendBroadcast(){
+  const db=DB.load();
+  const recipients=AUDIENCES[selAud].fn(db);
+  if(!recipients.length){toast('⚠️ No recipients in this audience');return;}
+  const first=recipients[0];
+  const msg=TEMPLATES[selTmpl].msg.replace('{name}',first.name);
+  window.open(`https://wa.me/91${first.phone}?text=${encodeURIComponent(msg)}`,'_blank');
+  toast(`✅ Opening WhatsApp for ${recipients.length} recipients`);
+}
+
+// ── ANALYTICS ────────────────────────────────────────────
+function renderAnalytics(){
+  const db=DB.load();
+  const today=new Date().toISOString().split('T')[0];
+  const thirtyAgo=new Date();thirtyAgo.setDate(thirtyAgo.getDate()-30);
+  const last30=db.filter(c=>c.lastVisit&&new Date(c.lastVisit)>=thirtyAgo);
+  const newLast30=last30.filter(c=>c.visits===1).length;
+  const retRate=last30.length?Math.round((last30.filter(c=>c.visits>1).length/last30.length)*100):0;
+  const cfg=CFG.load();const avgOrder=cfg.avgOrder||150;
+  const totalRev=db.reduce((s,c)=>(c.lastBill?s+c.lastBill:s+((c.visits||0)*avgOrder)),0);
+  document.getElementById('analytics-stats').innerHTML=`
+    <div class="stat-card teal"><div class="sc-icon">👥</div><div class="sc-val" style="color:var(--teal)">${db.length}</div><div class="sc-lbl">Total Customers</div></div>
+    <div class="stat-card green"><div class="sc-icon">🔁</div><div class="sc-val" style="color:var(--green)">${retRate}%</div><div class="sc-lbl">Repeat Rate</div></div>
+    <div class="stat-card gold"><div class="sc-icon">💰</div><div class="sc-val" style="color:var(--gold)">₹${Math.round(totalRev/1000)}k</div><div class="sc-lbl">Est. Revenue</div></div>
+    <div class="stat-card orange"><div class="sc-icon">📅</div><div class="sc-val" style="color:var(--orange)">${newLast30}</div><div class="sc-lbl">New (30 days)</div></div>`;
+
+  // footfall chart
+  const days=[];for(let i=13;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);days.push(d.toISOString().split('T')[0]);}
+  const counts=days.map(d=>({d,n:db.filter(c=>c.lastVisit===d).length}));
+  const max=Math.max(...counts.map(c=>c.n),1);
+  document.getElementById('footfall-chart').innerHTML=counts.map(({d,n})=>{
+    const h=Math.max((n/max)*160,3);
+    const label=new Date(d+'T12:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short'});
+    return `<div class="bar-col"><div class="bar-val">${n||''}</div><div class="bar" style="height:${h}px;background:linear-gradient(180deg,var(--teal),var(--teal-dk))"></div><div class="bar-lbl">${label}</div></div>`;
+  }).join('');
+
+  // area chart
+  const areaCounts={};
+  db.forEach(c=>{if(c.area&&c.area!=='Not specified')areaCounts[c.area]=(areaCounts[c.area]||0)+1;});
+  const areaEl=document.getElementById('area-chart');
+  const areas=Object.entries(areaCounts).sort((a,b)=>b[1]-a[1]);
+  if(!areas.length){areaEl.innerHTML=`<div style="text-align:center;color:var(--muted);font-size:13px;padding:20px 0">No area data yet</div>`;return;}
+  const amax=areas[0][1];
+  areaEl.innerHTML=areas.map(([a,n])=>`
+    <div style="margin-bottom:10px">
+      <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-bottom:4px"><span>${a}</span><span style="color:var(--teal)">${n}</span></div>
+      <div style="height:8px;background:var(--bg3);border-radius:4px"><div style="height:100%;width:${(n/amax)*100}%;background:var(--teal);border-radius:4px;transition:width .5s"></div></div>
+    </div>`).join('');
+
+  // shift analysis
+  const morn=db.filter(c=>c.addedShift==='morning').length;
+  const eve=db.filter(c=>c.addedShift==='evening').length;
+  document.getElementById('shift-analysis').innerHTML=`
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+      <div style="background:var(--bg3);border-radius:10px;padding:14px;text-align:center">
+        <div style="font-size:28px;margin-bottom:6px">🌅</div>
+        <div style="font-family:'Syne',sans-serif;font-size:28px;font-weight:800;color:var(--morning)">${morn}</div>
+        <div style="font-size:12px;color:var(--muted);margin-top:3px">Morning Shift</div>
+      </div>
+      <div style="background:var(--bg3);border-radius:10px;padding:14px;text-align:center">
+        <div style="font-size:28px;margin-bottom:6px">🌙</div>
+        <div style="font-family:'Syne',sans-serif;font-size:28px;font-weight:800;color:var(--evening)">${eve}</div>
+        <div style="font-size:12px;color:var(--muted);margin-top:3px">Evening Shift</div>
+      </div>
+    </div>`;
+}
+
+// ── AI INSIGHTS ──────────────────────────────────────────
+function renderAI(){
+  document.getElementById('ai-insights-list').innerHTML=`<div style="text-align:center;color:var(--muted);padding:20px">🤖 Generating insights...</div>`;
+  setTimeout(generateInsights,800);
+}
+function refreshAI(){generateInsights();}
+function generateInsights(){
+  const db=DB.load();
+  const now=new Date();
+  const today=now.toISOString().split('T')[0];
+  const td=now.getDate(),tm=now.getMonth()+1;
+  const insights=[];
+  const bdToday=db.filter(c=>c.bdayDay&&c.bdayMonth&&parseInt(c.bdayDay)===td&&parseInt(c.bdayMonth)===tm);
+  if(bdToday.length) insights.push({icon:'🎂',label:'Birthday Action',msg:`${bdToday.map(c=>c.name).join(', ')} has a birthday today! Send a personalised WhatsApp wish with a special offer to bring them in.`,action:'Send Birthday Wish',color:'pink'});
+  const bdSoon=db.filter(c=>{if(!c.bdayDay||!c.bdayMonth)return false;for(let i=1;i<=7;i++){const nd=new Date(now);nd.setDate(now.getDate()+i);if(nd.getDate()===parseInt(c.bdayDay)&&nd.getMonth()+1===parseInt(c.bdayMonth))return true;}return false;});
+  if(bdSoon.length) insights.push({icon:'📅',label:'Upcoming Birthdays',msg:`${bdSoon.length} customer(s) have birthdays in the next 7 days. Prepare personalised wishes to make them feel special and drive visits.`,action:'View Birthdays',color:'teal'});
+  const thirtyAgo=new Date();thirtyAgo.setDate(thirtyAgo.getDate()-30);
+  const inactive=db.filter(c=>c.lastVisit&&new Date(c.lastVisit)<thirtyAgo);
+  if(inactive.length) insights.push({icon:'😴',label:'Win-Back Opportunity',msg:`${inactive.length} customers haven't visited in 30+ days. A well-timed WhatsApp offer could bring back ₹${inactive.length*150}+ in estimated revenue.`,action:'Send Win-Back Offer',color:'orange'});
+  const gold=db.filter(c=>(c.visits||0)>=10&&(c.visits||0)<=12);
+  if(gold.length) insights.push({icon:'⭐',label:'Reward Your Gold Customers',msg:`${gold.length} customers recently reached Gold tier. Acknowledge their loyalty with a special reward — this dramatically increases retention.`,action:'View Gold Tier',color:'gold'});
+  const bulk=db.filter(c=>c.bulkOrders>0);
+  if(bulk.length) insights.push({icon:'📦',label:'Bulk Order Follow-Up',msg:`You have ${bulk.length} bulk order customers. These are high-value buyers — a personal follow-up message asking about upcoming events could drive large orders.`,action:'View Bulk Buyers',color:'teal'});
+  const todayList=db.filter(c=>c.lastVisit===today);
+  if(todayList.length>0){const retRate=Math.round((todayList.filter(c=>c.visits>1).length/todayList.length)*100);insights.push({icon:'📊',label:"Today's Performance",msg:`Today's repeat rate is ${retRate}%. ${retRate>50?'Excellent! Your loyalty program is working.':'Consider sending a broadcast to drive more returning visits.'}`,color:'teal'});}
+  if(!insights.length) insights.push({icon:'✅',label:'All Good!',msg:'Your customer base looks healthy. Keep collecting data at the counter daily to unlock more insights.',color:'teal'});
+  document.getElementById('ai-insights-list').innerHTML=insights.map(i=>`
+    <div class="ai-insight-card">
+      <div class="ai-ic-label">${i.icon} ${i.label}</div>
+      <div class="ai-ic-msg">${i.msg}</div>
+      ${i.action?`<div class="ai-ic-action">${i.action} →</div>`:''}
+    </div>`).join('');
+}
+
+// ── STAFF ────────────────────────────────────────────────
+function renderStaff(){
+  const cfg=CFG.load();
+  const db=DB.load();
+  const today=new Date().toISOString().split('T')[0];
+  document.getElementById('staff-list').innerHTML=cfg.staffList.length?cfg.staffList.map((name,i)=>{
+    const total=db.filter(c=>c.addedBy===name).length;
+    const todayC=db.filter(c=>c.addedBy===name&&c.lastVisit===today).length;
+    const color=STAFF_COLORS[i%STAFF_COLORS.length];
+    return `<div class="staff-row">
+      <div class="staff-av-admin" style="background:${color}22;color:${color}">${name[0].toUpperCase()}</div>
+      <div class="staff-info"><div class="staff-name-admin">${name}</div><div class="staff-stats">Total: ${total} · Today: ${todayC}</div></div>
+      <div class="staff-actions">
+        <div class="icon-btn del" onclick="removeStaff('${name}')">🗑️</div>
+      </div>
+    </div>`;
+  }).join(''):`<div style="text-align:center;color:var(--muted);font-size:13px;padding:20px">No staff members yet</div>`;
+
+  // leaderboard
+  const counts={};cfg.staffList.forEach(s=>counts[s]=0);
+  db.forEach(c=>{if(c.addedBy)counts[c.addedBy]=(counts[c.addedBy]||0)+1;});
+  const sorted=Object.entries(counts).sort((a,b)=>b[1]-a[1]);
+  const medals=['🥇','🥈','🥉'];
+  document.getElementById('staff-lb').innerHTML=sorted.map(([n,cnt],i)=>`
+    <div style="display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--border)">
+      <div style="font-size:18px;width:26px;text-align:center">${medals[i]||i+1}</div>
+      <div style="font-family:'Syne',sans-serif;font-size:13px;font-weight:800;flex:1">${n}</div>
+      <div style="font-family:'Syne',sans-serif;font-size:20px;font-weight:800;color:var(--teal)">${cnt}</div>
+    </div>`).join('');
+  renderSettingsStaff();
+}
+
+function openAddStaff(){document.getElementById('new-staff-name').value='';document.getElementById('staff-modal').classList.add('show');}
+function addStaff(){
+  const name=document.getElementById('new-staff-name').value.trim();
+  if(!name){toast('⚠️ Enter staff name');return;}
+  const cfg=CFG.load();
+  if(cfg.staffList.includes(name)){toast('⚠️ Already exists');return;}
+  cfg.staffList.push(name);CFG.save(cfg);
+  document.getElementById('staff-modal').classList.remove('show');
+  renderStaff();renderSettings();toast('✅ Staff added!');
+}
+function removeStaff(name){
+  if(!confirm(`Remove ${name} from staff list?`))return;
+  const cfg=CFG.load();
+  cfg.staffList=cfg.staffList.filter(s=>s!==name);
+  CFG.save(cfg);renderStaff();renderSettings();toast('🗑️ Staff removed');
+}
+
+// ── IMPORT/EXPORT ────────────────────────────────────────
+function exportCSV(){
+  const db=DB.load();
+  if(!db.length){toast('⚠️ No data to export');return;}
+  const headers=['ID','Name','Phone','Birthday Day','Birthday Month','Area','Visits','Points','Bulk Orders','Last Bill','Notes','Added By','Shift','Added Date','Last Visit'];
+  const rows=db.map(c=>[c.customerId,c.name,'+91'+c.phone,c.bdayDay||'',c.bdayMonth||'',c.area||'',c.visits||0,c.points||0,c.bulkOrders||0,c.lastBill||'',c.notes||'',c.addedBy||'',c.addedShift||'',c.addedDate||'',c.lastVisit||'']);
+  const csv=[headers,...rows].map(r=>r.map(v=>`"${v}"`).join(',')).join('\n');
+  const blob=new Blob([csv],{type:'text/csv'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');a.href=url;a.download='CurlyCreme_Customers_'+new Date().toISOString().split('T')[0]+'.csv';a.click();
+  toast('✅ Exported '+db.length+' customers!');
+}
+function exportJSON(){
+  const db=DB.load();
+  const blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');a.href=url;a.download='CurlyCreme_Customers.json';a.click();
+  toast('✅ JSON exported!');
+}
+function importCSV(){
+  const file=document.getElementById('import-file').files[0];
+  if(!file){toast('⚠️ Select a file first');return;}
+  const reader=new FileReader();
+  reader.onload=e=>{
+    const lines=e.target.result.split('\n').slice(1);
+    const db=DB.load();let added=0,skipped=0;
+    lines.forEach(line=>{
+      if(!line.trim())return;
+      const cols=line.split(',').map(c=>c.replace(/"/g,'').trim());
+      const name=cols[0],phone=(cols[1]||'').replace(/\D/g,'').slice(-10);
+      if(!name||phone.length!==10){skipped++;return;}
+      if(db.find(c=>c.phone===phone)){skipped++;return;}
+      const today=new Date().toISOString().split('T')[0];
+      db.push({customerId:'CC-'+String(db.length+1).padStart(4,'0'),name,phone,bdayDay:null,bdayMonth:null,area:'',visits:1,points:0,bulkOrders:0,addedBy:'Import',addedShift:'',addedDate:today,lastVisit:today});
+      added++;
+    });
+    _dbCache=db;localStorage.setItem('cc_customers',JSON.stringify(db));
+    // Batch push new customers to Supabase
+    for(const c of db.slice(-added)){try{await fetch(SB_URL+'/rest/v1/customers',{method:'POST',headers:SB_H,body:JSON.stringify(toSB(c))});}catch(e){}}
+    document.getElementById('import-result').textContent=`✅ Imported: ${added} · Skipped: ${skipped}`;
+    toast('✅ Import complete!');
+  };
+  reader.readAsText(file);
+}
+function clearAllData(){
+  if(!confirm('⚠️ This will delete ALL customer data permanently. Are you sure?'))return;
+  if(!confirm('Last warning — this cannot be undone. Delete everything?'))return;
+  _dbCache=[];localStorage.removeItem('cc_customers');
+  try{await fetch(SB_URL+'/rest/v1/customers?id=not.is.null',{method:'DELETE',headers:SB_H});}catch(e){}
+  toast('🗑️ All data cleared');
+}
+
+// ── SETTINGS ─────────────────────────────────────────────
+function renderSettings(){
+  const cfg=CFG.load();
+  document.getElementById('s-staff-pin').value=cfg.staffPin||'2026';
+  document.getElementById('s-master-pin').value=cfg.masterPin||'9999';
+  document.getElementById('s-shop-name').value=cfg.shopName||'Curly Creme';
+  document.getElementById('s-city').value=cfg.city||'Hyderabad';
+  document.getElementById('s-avg-order').value=cfg.avgOrder||150;
+  renderSettingsStaff();
+}
+function renderSettingsStaff(){
+  const cfg=CFG.load();
+  document.getElementById('settings-staff-list').innerHTML=cfg.staffList.map(name=>`
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border)">
+      <div style="font-size:13px;font-weight:700">${name}</div>
+      <div class="icon-btn del" onclick="removeStaff('${name}')">🗑️</div>
+    </div>`).join('');
+}
+function savePins(){
+  const sp=document.getElementById('s-staff-pin').value.trim();
+  const mp=document.getElementById('s-master-pin').value.trim();
+  if(sp.length!==4||mp.length!==4){toast('⚠️ Both PINs must be 4 digits');return;}
+  if(sp===mp){toast('⚠️ Staff PIN and Master PIN must be different');return;}
+  const cfg=CFG.load();cfg.staffPin=sp;cfg.masterPin=mp;CFG.save(cfg);
+  toast('✅ PINs updated!');
+}
+function saveShopSettings(){
+  const cfg=CFG.load();
+  cfg.shopName=document.getElementById('s-shop-name').value.trim()||'Curly Creme';
+  cfg.city=document.getElementById('s-city').value.trim()||'Hyderabad';
+  cfg.avgOrder=parseFloat(document.getElementById('s-avg-order').value)||150;
+  CFG.save(cfg);toast('✅ Settings saved!');
+}
+
+// ── TOAST ────────────────────────────────────────────────
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2800);}
+</script>
+</body>
+</html>
